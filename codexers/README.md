@@ -1,5 +1,13 @@
 # codexers 机器人视觉助手
 
+## 双臂机器人技术路线
+
+[![ROS 2 运动验证、VR 遥操作、视觉辅助与任务验收](roadmap.png)](roadmap.png)
+
+[查看左圆右方编译与运行说明](CIRCLE_SQUARE.md)
+
+## 安装与启动
+
 在 Ubuntu 24.04、Python 3.12 和 ROS 2 Jazzy 环境开发。需要 python3-venv 和 psmisc 提供的 fuser。
 
 ```bash

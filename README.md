@@ -1,5 +1,7 @@
 # Lite 机器人开发包
 
+[CoHands 视觉助手](codexers/README.md) · [双臂机器人技术路线图](codexers/roadmap.png) · [左圆右方编译与运行](codexers/CIRCLE_SQUARE.md)
+
 目标环境为 Ubuntu 24.04 x86-64、ROS 2 Jazzy、系统 Python 3.12。归档中保留了原 ROS 包名、消息和服务。Move、IK、电机驱动和底层控制器使用预编译库。Move 使用随版本固定的双臂动力学辨识结果。
 
 ## 安装
