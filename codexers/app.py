@@ -9,7 +9,7 @@ from camera import Camera, demo, discover
 from vision import analyze, jpeg
 from tracking import Live
 
-st.set_page_config(page_title="CoHands AI · 视觉助手", layout="wide")
+st.set_page_config(page_title="codexers · 视觉助手", layout="wide")
 s = st.session_state
 s.setdefault("pool", ThreadPoolExecutor(max_workers=1))
 s.setdefault("camera", None)
@@ -47,7 +47,7 @@ def watch_usb():
 
 
 with st.sidebar:
-    st.title("CoHands AI")
+    st.title("codexers")
     busy = s.job is not None
     if st.button("重新扫描设备", disabled=busy) or "devices" not in s:
         close()

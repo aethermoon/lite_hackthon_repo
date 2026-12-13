@@ -1,10 +1,10 @@
-# CoHands AI 机器人视觉助手
+# codexers 机器人视觉助手
 
 在 Ubuntu 24.04、Python 3.12 和 ROS 2 Jazzy 环境开发。需要 python3-venv 和 psmisc 提供的 fuser。
 
 ```bash
 # 从仓库根目录启动
-cd cohands_vision
+cd codexers
 ./start.sh
 ```
 
