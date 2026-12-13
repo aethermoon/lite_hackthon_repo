@@ -15,6 +15,10 @@
 #   tools/can_up.sh                 # 检查 CAN 口 + 扫描电机（不需要 root）
 #   sudo tools/can_up.sh apply      # 把 DOWN 的口真正拉起，然后再扫描
 #   tools/can_up.sh --no-scan       # 只查 CAN 口，不扫描电机
+#   sudo tools/can_up.sh apply can0 can1 can2 can3 can4
+#                                   # 本机是**五通道**板（candleLight ×5），
+#                                   # 只让 can0/can1 起来会漏掉真正接臂的那两路，
+#                                   # 故允许在命令后面直接列要处理的接口名
 #
 # 环境变量：
 #   BITRATE=1000000   波特率（与 URDF 的 baudrate 一致）
@@ -27,6 +31,7 @@ set -uo pipefail
 
 BITRATE="${BITRATE:-1000000}"          # 与 URDF 的 baudrate 一致
 IFACES=("${CAN_L:-can0}" "${CAN_R:-can1}")
+WANT_IFACES=()
 
 mode="check"
 scan=1
@@ -35,10 +40,16 @@ for arg in "$@"; do
     apply)      mode="apply" ;;
     check|"")   mode="check" ;;
     --no-scan)  scan=0 ;;
-    -h|--help)  sed -n '2,24p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    can[0-9]*)  WANT_IFACES+=("$arg") ;;
+    -h|--help)  sed -n '2,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *)          echo "✗ 未知参数：$arg（用 --help 看用法）" >&2; exit 2 ;;
   esac
 done
+
+# 显式列了接口名就只处理这些（不再用 CAN_L/CAN_R 的默认两路）
+if [ "${#WANT_IFACES[@]}" -gt 0 ]; then
+  IFACES=("${WANT_IFACES[@]}")
+fi
 
 WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 

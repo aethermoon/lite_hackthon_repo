@@ -38,3 +38,7 @@ cd codexers
 | test_app.py、test_tracking.py | 模拟接口、图像处理及界面流程测试 |
 
 在本目录安装依赖后运行 `.venv/bin/python -m unittest -v`。模拟测试不验证实际模型定位精度。
+
+## 双臂轨迹演示
+
+[左圆右方 · ROS 2 编译、模拟验证与实机入口](CIRCLE_SQUARE.md)
