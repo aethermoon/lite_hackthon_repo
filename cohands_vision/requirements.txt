@@ -1,0 +1,6 @@
+streamlit>=1.50,<2
+opencv-python-headless>=4.9,<4.12
+numpy>=1.26,<2
+requests>=2.31
+pillow>=10
+PyYAML>=6
